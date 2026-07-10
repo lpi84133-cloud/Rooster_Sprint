@@ -3,8 +3,10 @@ import java.io.FileInputStream
 
 plugins {
     id("com.android.application")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // Flutter's built-in Kotlin support is used — do NOT add id("kotlin-android") here.
+    // See https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin
     id("dev.flutter.flutter-gradle-plugin")
+    id("com.google.gms.google-services")
 }
 
 val keystoreProperties = Properties()
@@ -14,21 +16,31 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.roostsprint.rooster_sprint"
-    compileSdk = flutter.compileSdkVersion
+    namespace = "com.roostsprint.roostersprint"
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        // Match Kotlin 2.2.20's default JVM target so the KGP + JavaC tasks
+        // stay in sync (the plugin no longer accepts a lower JVM target
+        // than the Kotlin toolchain).
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+        // Required by flutter_local_notifications 19.x (java.time via
+        // ThreeTenABP → desugared java.time on API < 26 devices).
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
         applicationId = "com.roostsprint.roostersprint"
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        // Android 8.0 (Oreo) — lowest OS level supported.  AppsFlyer 6.17+
+        // and Firebase 4.x officially target 24+; pinning to 26 gives us
+        // stable Play Integrity + FCM behaviour without 5.x-era shims.
+        minSdk = 26
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        multiDexEnabled = true
     }
 
     signingConfigs {
@@ -44,6 +56,8 @@ android {
 
     buildTypes {
         release {
+            isMinifyEnabled = false
+            isShrinkResources = false
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
             } else {
@@ -51,12 +65,20 @@ android {
             }
         }
     }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/AL2.0",
+                "META-INF/LGPL2.1",
+                "META-INF/DEPENDENCIES"
+            )
+        }
+    }
 }
 
-kotlin {
-    compilerOptions {
-        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-    }
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {

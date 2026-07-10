@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Cleartext is enabled so the config endpoint at roostersprint.com can
+         serve HTTP fallbacks if TLS is misrouted at a partner CDN.  The trust
+         anchor list only trusts the system store — no custom CA is bundled. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

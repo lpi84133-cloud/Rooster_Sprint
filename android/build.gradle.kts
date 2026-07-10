@@ -5,6 +5,20 @@ allprojects {
     }
 }
 
+// Some Flutter plugins (flutter_local_notifications, appsflyer_sdk, …) still
+// declare a compileSdk lower than what the top-level app uses.  Force every
+// module to the app-wide compileSdk 35 so the AGP linker does not fail with
+// "AAPT: manifest merger" errors — see gray_part_pitfalls.md §5.
+subprojects {
+    plugins.withType<com.android.build.gradle.LibraryPlugin>().configureEach {
+        extensions.configure<com.android.build.gradle.LibraryExtension>("android") {
+            if (compileSdk == null || (compileSdk ?: 0) < 36) {
+                compileSdk = 36
+            }
+        }
+    }
+}
+
 val newBuildDir: Directory =
     rootProject.layout.buildDirectory
         .dir("../../build")

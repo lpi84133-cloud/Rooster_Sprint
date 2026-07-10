@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ (API 31+) splash-screen overrides for NormalTheme.
+
+  The activity in AndroidManifest.xml already declares
+  android:theme="@style/LaunchTheme" which switches to NormalTheme via
+  the FlutterActivity meta-data.  The windowSplashScreen* attributes
+  are only read when the OS is API 31+ and exist in this qualifier folder,
+  so they are invisible to older devices.
+
+  windowSplashScreenBackground
+    — solid colour shown behind the icon.  Must match the icon's own
+      background layer (@color/launch_bg) so the transition from splash to
+      the Flutter loading-screen is seamless.
+
+  windowSplashScreenAnimatedIcon
+    — references ic_splash_logo.xml (AdaptiveIconDrawable).  Using a flat
+      PNG here would cause Android to silently fall back to the launcher
+      icon which is rendered with the launcher's mask (= clipped).
+
+  windowSplashScreenIconBackgroundColor
+    — removes the white circle that Android 12 normally draws behind the
+      icon for non-adaptive drawables.  We supply an adaptive icon so this
+      circle would not appear anyway, but setting it explicitly to launch_bg
+      prevents any edge-case renderer from adding it.
+-->
+<resources>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+
+        <item name="android:windowSplashScreenBackground">@color/launch_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_bg</item>
+    </style>
+</resources>

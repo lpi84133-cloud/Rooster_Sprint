@@ -20,19 +20,33 @@ class _WebPageScreenState extends State<WebPageScreen> {
   late final WebViewController _controller;
   bool _loading = true;
 
+  static const String _readabilityCSS = '''
+(function() {
+  var style = document.createElement('style');
+  style.textContent = [
+    'html, body { background: #ffffff !important; color: #111111 !important; }',
+    'body * { color: #111111 !important; background-color: transparent !important; }',
+    'a { color: #1a0aab !important; }',
+    'h1, h2, h3, h4, h5, h6 { color: #000000 !important; }',
+  ].join('');
+  document.head.appendChild(style);
+})();
+''';
+
   @override
   void initState() {
     super.initState();
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(AppColors.night)
+      ..setBackgroundColor(Colors.white)
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageStarted: (_) {
             if (mounted) setState(() => _loading = true);
           },
-          onPageFinished: (_) {
+          onPageFinished: (_) async {
             if (mounted) setState(() => _loading = false);
+            await _controller.runJavaScript(_readabilityCSS);
           },
           onWebResourceError: (_) {
             if (mounted) setState(() => _loading = false);
@@ -45,7 +59,7 @@ class _WebPageScreenState extends State<WebPageScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.night,
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: AppColors.crimson,
         foregroundColor: Colors.white,

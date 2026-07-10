@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "153128731260",
+    "project_id": "rooster-sprint",
+    "storage_bucket": "rooster-sprint.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:153128731260:android:39d207f19194963dc77ff9",
+        "android_client_info": {
+          "package_name": "com.roostsprint.roostersprint"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNbSwtUjhkmQ7r5bl-zHPAF8FuR-tCndI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

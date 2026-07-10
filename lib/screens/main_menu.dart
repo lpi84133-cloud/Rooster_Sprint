@@ -4,15 +4,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_assets.dart';
 import '../core/app_theme.dart';
+import '../env/legal_urls.dart';
 import 'game_screen.dart';
 import 'web_page_screen.dart';
 
 class MainMenu extends StatefulWidget {
   const MainMenu({super.key});
-
-  static const String privacyUrl =
-      'https://roostersprint.com/privacy-policy.html';
-  static const String supportUrl = 'https://roostersprint.com/support.html';
 
   @override
   State<MainMenu> createState() => _MainMenuState();
@@ -103,8 +100,8 @@ class _MainMenuState extends State<MainMenu> {
                         child: _MenuLink(
                           label: 'Privacy Policy',
                           icon: Icons.privacy_tip_outlined,
-                          onTap: () => _openPage(
-                              'Privacy Policy', MainMenu.privacyUrl),
+                          onTap: () =>
+                              _openPage('Privacy Policy', kPrivacyPolicyUrl),
                         ),
                       ),
                       const SizedBox(width: 14),
@@ -112,8 +109,7 @@ class _MainMenuState extends State<MainMenu> {
                         child: _MenuLink(
                           label: 'Support',
                           icon: Icons.support_agent_outlined,
-                          onTap: () =>
-                              _openPage('Support', MainMenu.supportUrl),
+                          onTap: () => _openPage('Support', kSupportUrl),
                         ),
                       ),
                     ],
@@ -148,22 +144,44 @@ class _MenuLink extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.45),
+            color: const Color(0xFF0F0704),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.gold.withValues(alpha: 0.55)),
+            border: Border.all(
+              color: AppColors.gold,
+              width: 2.0,
+            ),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black87,
+                offset: Offset(0, 4),
+                blurRadius: 10,
+              ),
+            ],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 18, color: AppColors.gold),
+              Icon(icon, size: 20, color: AppColors.gold),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
                   label,
                   textAlign: TextAlign.center,
-                  style: AppText.body(13),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                    letterSpacing: 0.4,
+                    shadows: [
+                      Shadow(
+                        color: Colors.black,
+                        offset: Offset(0, 1),
+                        blurRadius: 3,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

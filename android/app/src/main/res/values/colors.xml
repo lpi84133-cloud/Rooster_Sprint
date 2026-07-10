@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#E8551F</color>
+    <!-- Adaptive-icon background: matches the dark-purple corners of icon2.png.
+         Used by both the launcher icon and the Android 12+ splash screen. -->
+    <color name="ic_launcher_background">#211020</color>
+    <color name="launch_bg">#211020</color>
 </resources>
